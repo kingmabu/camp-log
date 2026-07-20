@@ -1,0 +1,230 @@
+/* Camp Log - モバイルファースト */
+:root {
+  --green: #2d6a4f;
+  --green-dark: #1b4332;
+  --green-light: #d8f3dc;
+  --bg: #f4f6f4;
+  --card: #ffffff;
+  --text: #1f2d27;
+  --muted: #6b7f75;
+  --border: #dde5e0;
+  --red: #d64545;
+  --red-bg: #fde8e8;
+  --yellow: #b8860b;
+  --yellow-bg: #fdf3d7;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ヘッダー */
+#appHeader {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--green);
+  color: #fff;
+  padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+#appHeader h1 { font-size: 17px; font-weight: 700; flex: 1; text-align: center; }
+.back-btn {
+  background: none; border: none; color: #fff; font-size: 20px;
+  padding: 0 6px; cursor: pointer;
+}
+.back-btn.hidden { visibility: hidden; }
+#appHeader h1 { margin-right: 32px; }
+.back-btn:not(.hidden) + h1 { margin-right: 32px; }
+
+/* メイン */
+#view { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+.page { padding: 14px; max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+
+/* 下タブ */
+#tabbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
+  display: flex;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+#tabbar a {
+  flex: 1; text-align: center; padding: 7px 0 6px;
+  text-decoration: none; color: var(--muted); font-size: 10.5px;
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+}
+#tabbar a.active { color: var(--green); font-weight: 700; }
+.tab-icon { font-size: 20px; }
+
+/* カード・リスト */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+.card.slim { padding: 8px 12px; }
+.card.muted { color: var(--muted); }
+.card-label { font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+.list-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  text-decoration: none; color: inherit;
+}
+.list-row-title { font-weight: 600; }
+.list-row-sub { font-size: 12.5px; color: var(--muted); }
+.row-arrow { color: var(--muted); font-size: 18px; }
+.row-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+.trip-card { display: flex; justify-content: space-between; align-items: center; }
+.trip-card-title { font-weight: 700; }
+.trip-card-sub { font-size: 12.5px; color: var(--muted); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.trip-card-stars { color: #e6a817; font-size: 13px; white-space: nowrap; }
+
+/* チップ */
+.chip {
+  display: inline-block; font-size: 11px; padding: 1px 8px;
+  border-radius: 999px; background: var(--bg); border: 1px solid var(--border);
+  color: var(--muted); vertical-align: middle;
+}
+.chip-green { background: var(--green-light); color: var(--green-dark); border-color: transparent; }
+.chip-red { background: var(--red-bg); color: var(--red); border-color: transparent; }
+.chip-yellow { background: var(--yellow-bg); color: var(--yellow); border-color: transparent; }
+
+/* ボタン */
+.btn {
+  display: block; text-align: center; text-decoration: none;
+  border: none; border-radius: var(--radius); padding: 12px;
+  font-size: 15px; font-weight: 700; cursor: pointer;
+}
+.btn-block { width: 100%; }
+.btn-primary { background: var(--green); color: #fff; }
+.btn-secondary { background: var(--card); color: var(--green); border: 1.5px solid var(--green); }
+.btn-danger { background: none; color: var(--red); border: 1px solid var(--red-bg); margin-top: 16px; }
+.mini-btn {
+  border: 1px solid var(--border); background: var(--card); color: var(--text);
+  border-radius: 8px; padding: 4px 10px; font-size: 12.5px; cursor: pointer;
+  text-decoration: none; display: inline-block;
+}
+.mini-btn.danger { color: var(--red); }
+.map-links { display: flex; gap: 8px; }
+.map-links .btn { flex: 1; padding: 10px 4px; font-size: 13.5px; }
+
+/* ピル選択 */
+.pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill {
+  border: 1.5px solid var(--border); background: var(--card); color: var(--text);
+  border-radius: 999px; padding: 6px 14px; font-size: 13.5px; cursor: pointer;
+  transition: background .12s, color .12s;
+}
+.pill.on { background: var(--green); border-color: var(--green); color: #fff; font-weight: 700; }
+.pill.warn.on { background: var(--yellow); border-color: var(--yellow); }
+.pill.small { padding: 4px 10px; font-size: 12px; }
+.pill.red.on { background: var(--red); border-color: var(--red); }
+.pill.yellow.on { background: var(--yellow); border-color: var(--yellow); }
+.pill:disabled { opacity: .4; }
+
+/* セクション */
+.section-title { font-size: 14px; font-weight: 700; color: var(--green-dark); margin-top: 8px; }
+.section {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 0 12px;
+}
+.section summary {
+  font-weight: 700; padding: 12px 0; cursor: pointer; list-style: none;
+  display: flex; align-items: center; gap: 6px;
+}
+.section summary::after { content: '▸'; margin-left: auto; color: var(--muted); transition: transform .15s; }
+.section[open] summary::after { transform: rotate(90deg); }
+.section > *:not(summary) { margin-bottom: 12px; }
+.count {
+  background: var(--green-light); color: var(--green-dark);
+  border-radius: 999px; font-size: 11px; padding: 0 8px; font-weight: 700;
+}
+.sub-details summary { font-size: 13px; color: var(--muted); padding: 6px 0; cursor: pointer; }
+
+/* レビュー項目 */
+.review-item { padding: 10px 0; border-top: 1px solid var(--border); }
+.review-item:first-of-type { border-top: none; }
+.review-label { font-weight: 600; font-size: 13.5px; margin-bottom: 6px; }
+.review-memo {
+  margin-top: 8px; width: 100%; border: none; border-bottom: 1px dashed var(--border);
+  background: none; padding: 4px 2px; font-size: 13px; color: var(--text);
+}
+.review-memo::placeholder { color: #b5c2bb; }
+.review-memo:focus { outline: none; border-bottom-color: var(--green); }
+
+/* ギア行 */
+.gear-row { padding: 10px 0; border-top: 1px solid var(--border); }
+.gear-row:first-of-type { border-top: none; }
+.gear-row-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.gear-name { font-weight: 600; }
+.gear-row-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.gear-cond { display: inline-flex; gap: 4px; margin-left: auto; }
+
+/* フォーム */
+.field { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.field > span { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.field input, .field textarea, .field select {
+  border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px;
+  font-size: 15px; background: var(--card); color: var(--text); font-family: inherit;
+  width: 100%;
+}
+.field input:focus, .field textarea:focus, .field select:focus {
+  outline: none; border-color: var(--green);
+}
+.field-row { display: flex; gap: 8px; align-items: flex-end; }
+.add-form { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+.add-form.card { padding: 12px; }
+#shopName {
+  border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px;
+  font-size: 15px; background: var(--card); font-family: inherit;
+}
+
+/* ★ */
+.star-picker { display: flex; gap: 4px; }
+.star {
+  background: none; border: none; font-size: 26px; color: #d5ddd8; cursor: pointer; padding: 0 2px;
+}
+.star.on { color: #e6a817; }
+
+/* メトリクスカード */
+.metric-cards { display: flex; gap: 8px; margin-bottom: 8px; }
+.metric-card {
+  flex: 1; background: var(--green-light); border-radius: var(--radius);
+  padding: 10px 12px; text-align: center;
+}
+.metric-label { font-size: 11.5px; color: var(--green-dark); font-weight: 600; }
+.metric-value { font-size: 20px; font-weight: 800; color: var(--green-dark); }
+
+/* 買い物リスト */
+.shop-item { display: flex; align-items: center; gap: 8px; flex: 1; }
+.shop-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--green); }
+.strike { text-decoration: line-through; color: var(--muted); }
+.alert-yellow { background: var(--yellow-bg); border-color: #ecd9a0; }
+
+/* その他 */
+.memo-text { font-size: 13px; color: var(--muted); margin-top: 2px; white-space: pre-wrap; }
+.empty-state { text-align: center; color: var(--muted); padding: 28px 12px; font-size: 13.5px; }
+.empty-state.small { padding: 12px; }
+.empty-state a { color: var(--green); }
+.hint { font-size: 12px; color: var(--muted); }
+.hint a { color: var(--green); }
+.hint.center { text-align: center; margin-top: 12px; }
+.spot-card { display: flex; flex-direction: column; gap: 4px; }
+.hidden { display: none !important; }
+
+/* トースト */
+.toast {
+  position: fixed; bottom: calc(76px + env(safe-area-inset-bottom));
+  left: 50%; transform: translateX(-50%);
+  background: rgba(27, 67, 50, .92); color: #fff;
+  padding: 8px 18px; border-radius: 999px; font-size: 13px;
+  z-index: 50; transition: opacity .2s; white-space: nowrap;
+}
+.toast.hidden { opacity: 0; pointer-events: none; }
